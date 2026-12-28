@@ -1,0 +1,7 @@
+.env
+.venv
+.venv_new
+__pycache__
+.pytest_cache
+tests
+product_images
