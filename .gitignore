@@ -10,6 +10,7 @@ env/
 *.db
 *.sqlite3
 backend/product_images/
+backend/app/product_images/
 
 # Environment variables
 .env

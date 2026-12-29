@@ -10,6 +10,7 @@ from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
 from app.database.session import client, close_database, create_indexes
+from app.services.product_image_storage import migrate_legacy_product_images
 
 settings = get_settings()
 setup_logging(settings.DEBUG)
@@ -19,6 +20,7 @@ setup_logging(settings.DEBUG)
 async def lifespan(_: FastAPI):
     client.admin.command("ping")
     create_indexes()
+    migrate_legacy_product_images()
     try:
         yield
     finally:
